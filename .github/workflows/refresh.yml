@@ -1,0 +1,84 @@
+name: Refresh dashboard
+
+on:
+  schedule:
+    - cron: "0 9 * * *"        # daily, 09:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write              # commit refreshed data + site
+  pages: write                 # deploy to GitHub Pages
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      pipeline_exit: ${{ steps.pipeline.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m pytest -q
+
+      # The pipeline exits non-zero if ANY series failed (kept as stale) or the build failed.
+      # We still commit/deploy so stale flags are visible, then fail the run in the `finalize` job.
+      - name: Run pipeline
+        id: pipeline
+        run: |
+          set +e
+          python -m pipeline.run 2>&1 | tee -a logs/run_stdout.log
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Commit refreshed data and site
+        run: |
+          git config user.name  "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          git add data docs logs
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Refresh data (pipeline exit ${{ steps.pipeline.outputs.code }}) $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  finalize:
+    needs: [build, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail the run if the pipeline reported any stale/error series
+        run: |
+          echo "build=${{ needs.build.result }} deploy=${{ needs.deploy.result }} pipeline_exit=${{ needs.build.outputs.pipeline_exit }}"
+          test "${{ needs.build.result }}" = "success"
+          test "${{ needs.deploy.result }}" = "success"
+          test "${{ needs.build.outputs.pipeline_exit }}" = "0"

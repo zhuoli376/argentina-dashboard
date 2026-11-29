@@ -1,0 +1,240 @@
+# Series configuration. The UI reads metadata built from this file; nothing is hardcoded in the site.
+#
+# Components are the raw fetched series. A component has EITHER a fixed `id` (found in the API's own
+# catalog, never guessed) OR a `discover` block: the pipeline queries the datos.gob.ar search API and
+# requires EXACTLY ONE match, otherwise it fails loudly and lists the candidates (see tools/discover.py).
+# The ID actually used is written to data/processed/<key>.json -> meta.series_id.
+
+defaults:
+  sample_start: "2019-01-01"      # first date shown on the dashboard
+  warmup_months: 12               # extra months fetched so y/y and 12m sums are defined from sample_start
+  min_rows: 12                    # a response with fewer valid rows is treated as malformed
+
+apis:
+  datos: "https://apis.datos.gob.ar/series/api"
+  bcra: "https://api.bcra.gob.ar/estadisticas/v4.0"   # v3.0 deprecated 28/02/2026
+
+series:
+  cpi:
+    name: "Consumer prices (CPI, national)"
+    group: disinflation
+    source_org: INDEC
+    source_name: "INDEC - IPC, serie histórica (national, base Dec 2016=100)"
+    source_url: "https://www.indec.gob.ar/Nivel4/Tema/3/5/31"
+    access: datos_gob_ar            # access layer; original source remains INDEC
+    frequency: monthly
+    units: "Index, Dec 2016=100; derived changes in %"
+    transform: cpi
+    lag_warning_days: 100
+    warmup: true
+    components:
+      index:
+        discover:
+          q: "IPC nacional nivel general"
+          dataset_regex: "Precios al Consumidor Nacional.*diciembre 2016"
+          title_regex: "^ipc_(ng|nivel_general)_nacional$"
+          units_regex: "^[ÍI]ndice"
+          frequency: "R/P1M"
+    display:
+      panels:
+        - y_title: "% change"
+          traces:
+            - {series: yoy_pct, label: "y/y %", style: line}
+            - {series: mom_pct, label: "m/m %", style: bar}
+      table_series: [index, mom_pct, yoy_pct]
+    notes:
+      - "m/m % = (I_t / I_{t-1} - 1) x 100; y/y % = (I_t / I_{t-12} - 1) x 100. Both computed here from the index levels."
+      - "Twelve extra months before Jan 2019 are fetched so y/y is defined from Jan 2019."
+
+  fx:
+    name: "Official exchange rate, wholesale reference (Com. A 3500)"
+    group: external
+    source_org: BCRA
+    source_name: "BCRA - Tipo de cambio de referencia, Comunicación A 3500"
+    source_url: "https://www.bcra.gob.ar/tipo-cambio-referencia-comunicacion-a-3500-tcnpm/"
+    access: bcra_api_v4
+    frequency: daily
+    units: "ARS per 1 USD (USD is the base currency; a rise = peso depreciation)"
+    transform: fx
+    lag_warning_days: 10
+    components:
+      a3500:
+        bcra_id: 5
+        expect:
+          descripcion_regex: "mayorista de referencia"
+          unidad_regex: "Pesos argentinos por d[óo]lar"
+          periodicidad: "D"
+    display:
+      panels:
+        - y_title: "ARS per USD"
+          traces:
+            - {series: a3500, label: "A 3500 (daily)", style: line}
+            - {series: monthly_avg, label: "Monthly average", style: line}
+      table_series: [a3500, monthly_avg, monthly_avg_n_obs]
+    notes:
+      - "BCRA changed the A 3500 calculation methodology effective 1 Jan 2026 (possible series break). This statement is taken from the project brief; confirm it on the BCRA page linked above."
+      - "BCRA variable 5 is labelled 'Tipo de cambio mayorista de referencia' in the v4.0 catalog; that it corresponds to Com. A 3500 must be confirmed on the BCRA page (see verification.md)."
+      - "Monthly average = arithmetic mean of the daily observations in the calendar month; the latest month is partial."
+
+  emae:
+    name: "Economic activity (EMAE)"
+    group: growth_jobs
+    source_org: INDEC
+    source_name: "INDEC - EMAE, base 2004=100"
+    source_url: "https://www.indec.gob.ar/uploads/informesdeprensa/emae_10_263A9DC1ED2B.pdf"
+    access: datos_gob_ar
+    frequency: monthly
+    units: "Index 2004=100 (seasonally adjusted); y/y % of the original (non-adjusted) series"
+    transform: emae
+    lag_warning_days: 130
+    warmup: true
+    components:
+      sa:
+        id: "143.3_NO_PR_2004_A_31"     # emae_desestacionalizada, monthly, found via datos.gob.ar series search
+        expect: {title_regex: "^emae_desestacionalizada$", frequency: "R/P1M"}
+      original:
+        discover:
+          q: "emae original"
+          dataset_regex: "Estimador Mensual de Actividad Econ[óo]mica.*Base 2004"
+          title_regex: "^emae_original$"
+          units_regex: "^[ÍI]ndice 2004"
+          frequency: "R/P1M"
+    display:
+      panels:
+        - y_title: "Index, 2004=100"
+          title: "Seasonally adjusted index"
+          traces:
+            - {series: sa_index, label: "Seasonally adjusted index", style: line}
+        - y_title: "y/y %"
+          title: "y/y % change of the original series"
+          traces:
+            - {series: yoy_pct_original, label: "y/y % (original series)", style: bar}
+      table_series: [sa_index, original_index, yoy_pct_original]
+    notes:
+      - "Two different measures are shown in two stacked panels: the seasonally adjusted INDEX (top) and the y/y % change of the ORIGINAL series (bottom, computed here from the original index)."
+      - "The latest value is a preliminary estimate and is revised in later releases; the whole history can also be revised."
+
+  reserves:
+    name: "International reserves (gross)"
+    group: external
+    source_org: BCRA
+    source_name: "BCRA - Reservas internacionales del BCRA (gross), Principales variables"
+    source_url: "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp?serie=1"
+    access: bcra_api_v4
+    frequency: daily
+    units: "USD millions"
+    transform: level
+    lag_warning_days: 10
+    components:
+      level:
+        bcra_id: 1
+        expect:
+          descripcion_regex: "^Reservas internacionales$"
+          unidad_regex: "millones de USD"
+          periodicidad: "D"
+    display:
+      panels:
+        - y_title: "USD millions"
+          traces:
+            - {series: level, label: "Gross reserves", style: line}
+      table_series: [level]
+    notes:
+      - "Gross reserves. Figures are provisional and subject to valuation changes."
+
+  trade:
+    name: "Trade balance (goods)"
+    group: external
+    source_org: INDEC
+    source_name: "INDEC - Intercambio comercial argentino (ICA)"
+    source_url: "https://www.indec.gob.ar/ftp/ica_digital/ica_d_11_262BEEC7410A/"
+    access: datos_gob_ar
+    frequency: monthly
+    units: "USD millions"
+    transform: trade
+    lag_warning_days: 100
+    warmup: true
+    components:
+      exports:
+        discover:
+          q: "intercambio comercial argentino exportaciones total"
+          dataset_regex: "Intercambio comercial"
+          title_regex: "(^|_)(x|exportaciones)(_|$).*total|total.*(exportaciones)"
+          units_regex: "[Mm]illones"
+          frequency: "R/P1M"
+      imports:
+        discover:
+          q: "intercambio comercial argentino importaciones total"
+          dataset_regex: "Intercambio comercial"
+          title_regex: "(^|_)(m|importaciones)(_|$).*total|total.*(importaciones)"
+          units_regex: "[Mm]illones"
+          frequency: "R/P1M"
+    display:
+      panels:
+        - y_title: "USD millions"
+          title: "Monthly balance (exports - imports)"
+          traces:
+            - {series: balance, label: "Monthly balance", style: bar}
+        - y_title: "USD millions"
+          title: "12-month rolling balance"
+          traces:
+            - {series: balance_12m, label: "12-month rolling balance", style: line}
+      table_series: [exports, imports, balance, balance_12m]
+    notes:
+      - "Balance = exports - imports. 12-month rolling balance = sum of the last 12 monthly balances (defined only when 12 consecutive months exist)."
+      - "The first matching datos.gob.ar candidate seen during planning (NCM export/import totals) ended in Feb 2025; if the resolved series is lagging, the banner flags it. See README for pointing the config at a fresher INDEC ICA series."
+
+  unemployment:
+    name: "Unemployment rate (EPH, 31 urban areas)"
+    group: growth_jobs
+    source_org: INDEC
+    source_name: "INDEC - Encuesta Permanente de Hogares (EPH), mercado de trabajo"
+    source_url: "https://www.indec.gob.ar/Nivel4/Tema/4/31/58"
+    access: datos_gob_ar
+    frequency: quarterly
+    units: "% of economically active population"
+    transform: level
+    lag_warning_days: 220
+    components:
+      level:
+        discover:
+          q: "tasa de desocupación total aglomerados urbanos"
+          dataset_regex: "EPH"
+          title_regex: "desocupaci|desempleo|desocupacion"
+          units_regex: "[Pp]orcentaje"
+          frequency: "R/P3M"
+    display:
+      panels:
+        - y_title: "% of active population"
+          traces:
+            - {series: level, label: "Unemployment rate", style: step}
+      table_series: [level]
+    notes:
+      - "Quarterly survey; INDEC publishes with a lag of roughly one quarter. Total of the 31 urban areas."
+
+  policy_rate:
+    name: "Short-term policy interest rate (TAMAR)"
+    group: external
+    source_org: BCRA
+    source_name: "BCRA - Estadísticas monetarias API v4.0, TAMAR de bancos privados"
+    source_url: "https://www.bcra.gob.ar/BCRAyVos/catalogo-de-APIs-banco-central.asp"
+    access: bcra_api_v4
+    frequency: daily
+    units: "% per annum, nominal annual rate (TNA)"
+    transform: level
+    lag_warning_days: 10
+    components:
+      level:
+        bcra_id: 44
+        expect:
+          descripcion_regex: "^TAMAR de bancos privados$"
+          unidad_regex: "nominal anual"
+          periodicidad: "D"
+    display:
+      panels:
+        - y_title: "% p.a. (TNA)"
+          traces:
+            - {series: level, label: "TAMAR, private banks (TNA)", style: line}
+      table_series: [level]
+    notes:
+      - "BCRA variable 44 is described by the catalog as 'TAMAR de bancos privados', unit 'porcentaje nominal anual' (TNA). Variable 45 is the same rate as an effective annual rate (TEA). Variables 135-137 also exist; 44 was chosen as the private-bank wholesale TAMAR."
+      - "If the TAMAR series cannot be found or verified, the fallback is the monetary base (BCRA variable 15); this must be stated in the notes."

@@ -1,0 +1,45 @@
+# refresh_run.log - end-to-end run of 'python -m pipeline.run' in the Claude workspace sandbox
+# Run started: 2026-11-29T23:30:19Z
+# IMPORTANT: this sandbox's egress proxy returns 403 for apis.datos.gob.ar and api.bcra.gob.ar, so NO series could be fetched.
+# This log therefore demonstrates the FAILURE path (all series 'error', exit code 1, refresh timestamp NOT written).
+# It is NOT a demonstration of a successful refresh. A successful run must come from the GitHub Actions workflow or your machine.
+# (HTTP retries were reduced to 2 attempts here only to keep the sandbox run short; the committed default is 5.)
+
+2026-11-29T23:30:19Z | cpi | rows=- | latest=- | error | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 2 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Max retries exceeded with url: /series/api/search/?q=IPC+nacional+nivel+general&limit=100&start=0 (Caused by ProxyError('Unable to
+2026-11-29T23:30:19Z | fx | rows=- | latest=- | error | FetchError: GET https://api.bcra.gob.ar/estadisticas/v4.0/monetarias failed after 2 attempts: HTTPSConnectionPool(host='api.bcra.gob.ar', port=443): Max retries exceeded with url: /estadisticas/v4.0/monetarias?limit=1000&offset=0 (Caused by ProxyError('Unable to connect to 
+2026-11-29T23:30:19Z | emae | rows=- | latest=- | error | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 2 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Max retries exceeded with url: /series/api/search/?q=143.3_NO_PR_2004_A_31&limit=100&start=0 (Caused by ProxyError('Unable to con
+2026-11-29T23:30:19Z | reserves | rows=- | latest=- | error | FetchError: GET https://api.bcra.gob.ar/estadisticas/v4.0/monetarias failed after 2 attempts: HTTPSConnectionPool(host='api.bcra.gob.ar', port=443): Max retries exceeded with url: /estadisticas/v4.0/monetarias?limit=1000&offset=0 (Caused by ProxyError('Unable to conne
+2026-11-29T23:30:19Z | trade | rows=- | latest=- | error | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 2 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Max retries exceeded with url: /series/api/search/?q=intercambio+comercial+argentino+exportaciones+total&limit=100&start=0 (Caus
+2026-11-29T23:30:19Z | unemployment | rows=- | latest=- | error | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 2 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Max retries exceeded with url: /series/api/search/?q=tasa+de+desocupaci%C3%B3n+total+aglomerados+urbanos&limit=100&start=
+2026-11-29T23:30:19Z | policy_rate | rows=- | latest=- | error | FetchError: GET https://api.bcra.gob.ar/estadisticas/v4.0/monetarias failed after 2 attempts: HTTPSConnectionPool(host='api.bcra.gob.ar', port=443): Max retries exceeded with url: /estadisticas/v4.0/monetarias?limit=1000&offset=0 (Caused by ProxyError('Unable to co
+2026-11-29T23:30:19Z | pipeline | rows=- | latest=- | error | refresh timestamp NOT updated
+EXIT CODE: 1
+data/refresh.json exists: False
+data/processed files: []
+
+# ---- unit tests (python -m pytest -v) ----
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/argentina-dashboard
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 17 items
+
+tests/test_pipeline.py::test_mom_known_example PASSED                    [  5%]
+tests/test_pipeline.py::test_yoy_known_example PASSED                    [ 11%]
+tests/test_pipeline.py::test_rolling_sum_requires_12_months PASSED       [ 17%]
+tests/test_pipeline.py::test_monthly_average_and_counts PASSED           [ 23%]
+tests/test_pipeline.py::test_gap_in_monthly_series_is_rejected PASSED    [ 29%]
+tests/test_pipeline.py::test_validate_points_rejects_empty_and_all_null PASSED [ 35%]
+tests/test_pipeline.py::test_validate_points_rejects_malformed PASSED    [ 41%]
+tests/test_pipeline.py::test_datos_empty_data_raises PASSED              [ 47%]
+tests/test_pipeline.py::test_bcra_empty_detalle_raises PASSED            [ 52%]
+tests/test_pipeline.py::test_bcra_parses_both_shapes PASSED              [ 58%]
+tests/test_pipeline.py::test_discover_requires_exactly_one_match PASSED  [ 64%]
+tests/test_pipeline.py::test_pipeline_fails_loudly_on_empty_and_keeps_last_good PASSED [ 70%]
+tests/test_pipeline.py::test_series_with_no_prior_data_is_error_not_empty_file PASSED [ 76%]
+tests/test_pipeline.py::test_refresh_timestamp_written_only_on_success PASSED [ 82%]
+tests/test_pipeline.py::test_timestamp_not_written_if_build_fails PASSED [ 88%]
+tests/test_pipeline.py::test_latest_observation_is_separate_from_refresh_time PASSED [ 94%]
+tests/test_pipeline.py::test_bcra_newest_first_order_is_sorted PASSED    [100%]
+
+============================== 17 passed in 0.25s ==============================

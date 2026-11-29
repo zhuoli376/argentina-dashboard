@@ -1,0 +1,31 @@
+{
+ "groups": {
+  "disinflation": [
+   "cpi"
+  ],
+  "external": [
+   "fx",
+   "reserves",
+   "trade",
+   "policy_rate"
+  ],
+  "growth_jobs": [
+   "emae",
+   "unemployment"
+  ]
+ },
+ "titles": {
+  "disinflation": "Disinflation",
+  "growth_jobs": "Growth and jobs",
+  "external": "External stability and monetary stance"
+ },
+ "names": {
+  "cpi": "Consumer prices (CPI, national)",
+  "fx": "Official exchange rate, wholesale reference (Com. A 3500)",
+  "emae": "Economic activity (EMAE)",
+  "reserves": "International reserves (gross)",
+  "trade": "Trade balance (goods)",
+  "unemployment": "Unemployment rate (EPH, 31 urban areas)",
+  "policy_rate": "Short-term policy interest rate (TAMAR)"
+ }
+}

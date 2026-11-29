@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argentina macro dashboard (INDEC &amp; BCRA)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <h1>Argentina: disinflation, growth, jobs and external stability</h1>
+  <p class="sub">Data: INDEC and BCRA only. Sample: January 2019 to the latest available observation.</p>
+  <section id="banner" class="banner" aria-label="Refresh status">
+    <div class="stamp"><span class="k">Last successful refresh</span>
+      <span class="v" id="refresh-utc">loading…</span>
+      <span class="v2" id="refresh-ba"></span></div>
+    <div class="stamp-note">Written only when the whole pipeline finishes successfully. It says nothing about how recent the data are; see each series' latest observation below.</div>
+    <table id="obs-table" class="obs"><caption>Latest observation per series (date of the last data point)</caption>
+      <thead><tr><th>Series</th><th>Latest observation</th><th>Fetch status</th></tr></thead><tbody></tbody></table>
+  </section>
+  <nav class="filters" aria-label="Time range">
+    <span class="k">Range</span>
+    <button data-years="0" aria-pressed="true">All (since 2019)</button>
+    <button data-years="5" aria-pressed="false">Last 5 years</button>
+    <button data-years="3" aria-pressed="false">Last 3 years</button>
+    <button data-years="1" aria-pressed="false">Last 12 months</button>
+  </nav>
+</header>
+<main class="wrap" id="groups"></main>
+<section class="wrap how" id="how">
+  <h2>How to read this</h2>
+  <ul>
+    <li>Each chart shows one indicator. Charts with two panels show two different measures stacked (never two scales on one axis).</li>
+    <li>Hover (or focus) a chart to read exact values; every chart has a table view and a link to its full CSV.</li>
+    <li>"Last successful refresh" is when the pipeline last completed without errors. "Latest observation" is the date of the last data point in a series. They are different things.</li>
+    <li>A series marked <b>STALE</b> failed to refresh; the last good data is shown. A <b>source lag</b> flag means the source has not published a recent observation.</li>
+    <li>Growth rates (m/m, y/y) and rolling sums are computed by the pipeline from index/levels as stated under each chart.</li>
+    <li>The exchange rate is quoted as ARS per 1 USD: a rise means peso depreciation.</li>
+  </ul>
+</section>
+<section class="wrap notes" id="notes">
+  <h2>Notes and caveats</h2>
+  <ul>
+    <li><b>A 3500 methodology:</b> BCRA changed the Comunicación "A" 3500 calculation methodology effective 1 Jan 2026, so the series may have a break (statement from the project brief; confirm on the BCRA page).</li>
+    <li><b>EMAE revisions:</b> the latest EMAE value is a preliminary estimate and is revised in later releases; history can also change.</li>
+    <li><b>Reserves:</b> gross international reserves are provisional and subject to valuation changes.</li>
+    <li><b>EPH lag:</b> unemployment is quarterly and published with a lag of about a quarter.</li>
+    <li><b>Access layer:</b> INDEC series are retrieved through the datos.gob.ar Series de Tiempo API; INDEC remains the original source and the access layer can lag INDEC's own release. The latest observation date under each chart shows what was actually retrieved.</li>
+    <li><b>Policy rate:</b> TAMAR (private banks), nominal annual rate (TNA), BCRA monetary statistics API v4.0. If TAMAR cannot be verified the fallback is the monetary base, and the chart notes would say so.</li>
+    <li>No editorial conclusions are drawn on this page; it presents data and notes only.</li>
+  </ul>
+</section>
+<script src="vendor/plotly.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
