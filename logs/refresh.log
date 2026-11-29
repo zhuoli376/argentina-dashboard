@@ -1,0 +1,8 @@
+2026-11-29T23:57:50Z | cpi | rows=282 | latest=2026-10-01 | ok
+2026-11-29T23:57:50Z | fx | rows=2107 | latest=2026-11-27 | ok
+2026-11-29T23:57:50Z | emae | rows=- | latest=- | error | ResolveError: configured datos.gob.ar id '143.3_NO_PR_2004_A_31' not found in the series catalog
+2026-11-29T23:57:50Z | reserves | rows=1915 | latest=2026-11-25 | ok
+2026-11-29T23:57:50Z | trade | rows=- | latest=- | error | ResolveError: discover rule 'intercambio comercial argentino exportaciones total' matched 0 series (need exactly 1): none
+2026-11-29T23:57:50Z | unemployment | rows=- | latest=- | error | ResolveError: discover rule 'tasa de desocupación total aglomerados urbanos' matched 42 series (need exactly 1): 45.2_ECTDTRG_0_T_46 [eph_continua_tasa_desempleo_total_rio_gallegos | Principales variables ocupacionales. EPH continua. Desempleo | R/P3M | ends 2026-04-01]; 45.2_ECTDTRC_0_T_44 [eph_con
+2026-11-29T23:57:50Z | policy_rate | rows=- | latest=- | error | ResolveError: BCRA 44: description 'Tasa de interes TAMAR de bancos privados ' != '^TAMAR de bancos privados$'
+2026-11-29T23:57:50Z | pipeline | rows=- | latest=- | error | refresh timestamp NOT updated
