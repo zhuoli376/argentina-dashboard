@@ -178,6 +178,7 @@ series:
     frequency: quarterly
     units: "% of economically active population"
     transform: level
+    scale: 100                      # datos.gob.ar publishes the rate as a proportion (0.079); chart shows percent
     lag_warning_days: 220
     components:
       level:

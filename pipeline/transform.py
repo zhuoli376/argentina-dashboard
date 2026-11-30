@@ -96,7 +96,7 @@ def transform_series(key: str, scfg: dict, fetched: dict[str, FetchResult], defa
                   "yoy_pct_original": _frame(yoy(orig), start)}
     elif kind == "level":
         name = next(iter(fetched))
-        s = to_series(fetched[name].points)
+        s = to_series(fetched[name].points) * float(scfg.get("scale", 1))   # e.g. proportion -> percent
         if scfg["frequency"] == "monthly":
             s = as_monthly(s, key)
         frames = {"level": _frame(s, start)}
@@ -126,7 +126,8 @@ def transform_series(key: str, scfg: dict, fetched: dict[str, FetchResult], defa
         "source_name": scfg["source_name"],
         "source_url": scfg["source_url"],
         "access_layer": scfg["access"],
-        "transformation": TRANSFORM_TEXT[kind],
+        "transformation": TRANSFORM_TEXT[kind] if not (kind == "level" and scfg.get("scale", 1) != 1) else
+        f"Multiplied by {scfg['scale']}: the source publishes a proportion (e.g. 0.079) and the chart shows percent.",
         "series_id": {name: fr.series_id for name, fr in fetched.items()},
         "series_info": {name: fr.info for name, fr in fetched.items()},
         "latest_observation": latest_by.get(primary) or max(latest_by.values()),

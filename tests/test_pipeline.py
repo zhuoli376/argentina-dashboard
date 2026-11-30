@@ -196,3 +196,15 @@ def test_bcra_newest_first_order_is_sorted(monkeypatch):
     monkeypatch.setattr(F, "get_json", lambda *a, **k: payload)
     res = F.fetch_bcra("https://x", {"bcra_id": 1}, date(2019, 1, 1), date(2026, 11, 30), 1, catalog=cat)
     assert [d for d, _ in res.points] == ["2026-11-20", "2026-11-24", "2026-11-25"]
+
+
+def test_scale_converts_proportion_to_percent(tmp_path):
+    import copy
+    cfg = copy.deepcopy(CFG)
+    cfg["series"]["lvl"]["scale"] = 100
+    def prop(cfg_, scfg, comp, today):
+        return F.FetchResult([("2026-11-24", 0.075), ("2026-11-25", 0.079)], "ID1", {}, {}, {})
+    assert run_pipeline(tmp_path, cfg, prop, NOW, echo=lambda *_: None) == 0
+    d = json.loads((tmp_path / "data/processed/lvl.json").read_text())
+    assert d["series"]["level"]["values"] == pytest.approx([7.5, 7.9])
+    assert "Multiplied by 100" in d["meta"]["transformation"]
