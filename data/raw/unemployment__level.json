@@ -1,0 +1,180 @@
+{
+ "fetched_at_utc": "2026-11-30T02:32:29Z",
+ "series_id": "45.2_ECTDT_0_T_33",
+ "request": {
+  "url": "https://apis.datos.gob.ar/series/api/series/",
+  "params": {
+   "ids": "45.2_ECTDT_0_T_33",
+   "start_date": "2019-01-01",
+   "limit": 1000,
+   "format": "json"
+  }
+ },
+ "payload": {
+  "data": [
+   [
+    "2019-01-01",
+    0.101
+   ],
+   [
+    "2019-04-01",
+    0.106
+   ],
+   [
+    "2019-07-01",
+    0.0969999999999999
+   ],
+   [
+    "2019-10-01",
+    0.089
+   ],
+   [
+    "2020-01-01",
+    0.104
+   ],
+   [
+    "2020-04-01",
+    0.131
+   ],
+   [
+    "2020-07-01",
+    0.117
+   ],
+   [
+    "2020-10-01",
+    0.109579322139272
+   ],
+   [
+    "2021-01-01",
+    0.102
+   ],
+   [
+    "2021-04-01",
+    0.0960090333606911
+   ],
+   [
+    "2021-07-01",
+    0.0819999999999999
+   ],
+   [
+    "2021-10-01",
+    0.07
+   ],
+   [
+    "2022-01-01",
+    0.07
+   ],
+   [
+    "2022-04-01",
+    0.069
+   ],
+   [
+    "2022-07-01",
+    0.071
+   ],
+   [
+    "2022-10-01",
+    0.0628180391588461
+   ],
+   [
+    "2023-01-01",
+    0.0687452753758732
+   ],
+   [
+    "2023-04-01",
+    0.062
+   ],
+   [
+    "2023-07-01",
+    0.0572602987094246
+   ],
+   [
+    "2023-10-01",
+    0.057
+   ],
+   [
+    "2024-01-01",
+    0.077
+   ],
+   [
+    "2024-04-01",
+    0.0756441257608806
+   ],
+   [
+    "2024-07-01",
+    0.069
+   ],
+   [
+    "2024-10-01",
+    0.064
+   ],
+   [
+    "2025-01-01",
+    0.079
+   ],
+   [
+    "2025-04-01",
+    0.0757623890941418
+   ],
+   [
+    "2025-07-01",
+    0.066
+   ],
+   [
+    "2025-10-01",
+    0.075
+   ],
+   [
+    "2026-01-01",
+    0.078
+   ],
+   [
+    "2026-04-01",
+    0.079
+   ]
+  ],
+  "count": 30,
+  "meta": [
+   {
+    "frequency": "quarter",
+    "start_date": "2019-01-01",
+    "end_date": "2026-04-01"
+   },
+   {
+    "catalog": {
+     "title": "Datos Programación Macroeconómica"
+    },
+    "dataset": {
+     "title": "Principales variables ocupacionales. EPH continua. Desempleo",
+     "description": "Tasa de desempleo por aglomerados urbanos",
+     "issued": "2017-09-28",
+     "source": "Instituto Nacional de Estadística y Censos (INDEC)"
+    },
+    "distribution": {
+     "title": "Tasa de desempleo. Valores trimestrales",
+     "downloadURL": "https://infra.datos.gob.ar/catalog/sspm/dataset/45/distribution/45.2/download/tasa-desempleo-valores-trimestrales.csv"
+    },
+    "field": {
+     "description": "Tasa de desempleo total. En porcentaje.",
+     "id": "45.2_ECTDT_0_T_33",
+     "units": "Porcentaje",
+     "representation_mode": "value",
+     "representation_mode_units": "Porcentaje"
+    }
+   }
+  ],
+  "params": {
+   "ids": "45.2_ECTDT_0_T_33",
+   "start_date": "2019-01-01",
+   "limit": "1000",
+   "format": "json",
+   "identifiers": [
+    {
+     "id": "45.2_ECTDT_0_T_33",
+     "distribution": "45.2",
+     "dataset": "45"
+    }
+   ]
+  }
+ }
+}

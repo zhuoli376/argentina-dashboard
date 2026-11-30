@@ -1,28 +1,28 @@
 {
- "run_utc": "2026-11-29T23:57:50Z",
+ "run_utc": "2026-11-30T02:32:29Z",
  "all_ok": false,
  "series": {
   "cpi": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-11-29T23:57:50Z",
+   "last_good_fetch_utc": "2026-11-30T02:32:29Z",
    "latest_observation": "2026-10-01",
-   "lag_days": 59,
+   "lag_days": 60,
    "lagging": false,
    "rows": 282
   },
   "fx": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-11-29T23:57:50Z",
+   "last_good_fetch_utc": "2026-11-30T02:32:29Z",
    "latest_observation": "2026-11-27",
-   "lag_days": 2,
+   "lag_days": 3,
    "lagging": false,
    "rows": 2107
   },
   "emae": {
    "status": "error",
-   "message": "ResolveError: configured datos.gob.ar id '143.3_NO_PR_2004_A_31' not found in the series catalog",
+   "message": "ResolveError: discover rule 'emae desestacionalizada' matched 0 series (need exactly 1): none",
    "last_good_fetch_utc": null,
    "latest_observation": null,
    "lag_days": null,
@@ -32,38 +32,38 @@
   "reserves": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-11-29T23:57:50Z",
+   "last_good_fetch_utc": "2026-11-30T02:32:29Z",
    "latest_observation": "2026-11-25",
-   "lag_days": 4,
+   "lag_days": 5,
    "lagging": false,
    "rows": 1915
   },
   "trade": {
-   "status": "error",
-   "message": "ResolveError: discover rule 'intercambio comercial argentino exportaciones total' matched 0 series (need exactly 1): none",
-   "last_good_fetch_utc": null,
-   "latest_observation": null,
-   "lag_days": null,
+   "status": "ok",
+   "message": "",
+   "last_good_fetch_utc": "2026-11-30T02:32:29Z",
+   "latest_observation": "2026-09-01",
+   "lag_days": 90,
    "lagging": false,
-   "rows": null
+   "rows": 372
   },
   "unemployment": {
-   "status": "error",
-   "message": "ResolveError: discover rule 'tasa de desocupación total aglomerados urbanos' matched 42 series (need exactly 1): 45.2_ECTDTRG_0_T_46 [eph_continua_tasa_desempleo_total_rio_gallegos | Principales variables ocupacionales. EPH continua. Desempleo | R/P3M | ends 2026-04-01]; 45.2_ECTDTRC_0_T_44 [eph_continua_tasa_desempleo_total_rio_cuarto | Principales variables ocupacionales. EPH continua. Desempleo | R/P3M | ends 2026-04-01]; 45.2_ECTDTBB_0_T_46 [eph_continua_tasa_desempleo_total_bahia_blanca | Principales variables ocupacionales. EPH continua. Desempleo | R/P3M | ends 2026-04-01]; 45.2_ECTDTC_",
-   "last_good_fetch_utc": null,
-   "latest_observation": null,
-   "lag_days": null,
-   "lagging": false,
-   "rows": null
+   "status": "ok",
+   "message": "",
+   "last_good_fetch_utc": "2026-11-30T02:32:29Z",
+   "latest_observation": "2026-04-01",
+   "lag_days": 243,
+   "lagging": true,
+   "rows": 30
   },
   "policy_rate": {
-   "status": "error",
-   "message": "ResolveError: BCRA 44: description 'Tasa de interes TAMAR de bancos privados ' != '^TAMAR de bancos privados$'",
-   "last_good_fetch_utc": null,
-   "latest_observation": null,
-   "lag_days": null,
+   "status": "ok",
+   "message": "",
+   "last_good_fetch_utc": "2026-11-30T02:32:29Z",
+   "latest_observation": "2026-11-26",
+   "lag_days": 4,
    "lagging": false,
-   "rows": null
+   "rows": 518
   }
  }
 }
