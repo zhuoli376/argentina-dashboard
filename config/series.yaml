@@ -29,12 +29,8 @@ series:
     warmup: true
     components:
       index:
-        discover:
-          q: "IPC nacional nivel general"
-          dataset_regex: "Precios al Consumidor Nacional.*diciembre 2016"
-          title_regex: "^ipc_(ng|nivel_general)_nacional$"
-          units_regex: "^[ÍI]ndice"
-          frequency: "R/P1M"
+        id: "148.3_INIVELNAL_DICI_M_26"   # ipc_nivel_general_nacional; resolved by discovery on the first live run
+        expect: {q: "IPC nacional nivel general", title_regex: "^ipc_nivel_general_nacional$", frequency: "R/P1M"}
     display:
       panels:
         - y_title: "% change"
@@ -91,12 +87,12 @@ series:
     components:
       sa:
         id: "143.3_NO_PR_2004_A_31"     # emae_desestacionalizada, monthly, found via datos.gob.ar series search
-        expect: {title_regex: "^emae_desestacionalizada$", frequency: "R/P1M"}
+        expect: {q: "emae desestacionalizada", title_regex: "^emae_desestacionalizada$", frequency: "R/P1M"}
       original:
         discover:
-          q: "emae original"
-          dataset_regex: "Estimador Mensual de Actividad Econ[óo]mica.*Base 2004"
-          title_regex: "^emae_original$"
+          q: "emae desestacionalizada"      # same dataset as the seasonally adjusted series
+          dataset_regex: "Estimador Mensual de Actividad Econ[óo]mica\\. Base 2004"
+          title_regex: "original|^emae$|^emae_(indice|nivel)"
           units_regex: "^[ÍI]ndice 2004"
           frequency: "R/P1M"
     display:
@@ -155,19 +151,11 @@ series:
     warmup: true
     components:
       exports:
-        discover:
-          q: "intercambio comercial argentino exportaciones total"
-          dataset_regex: "Intercambio comercial"
-          title_regex: "(^|_)(x|exportaciones)(_|$).*total|total.*(exportaciones)"
-          units_regex: "[Mm]illones"
-          frequency: "R/P1M"
+        id: "74.3_IET_0_M_16"           # ica_expo_totales, dataset "Intercambio Comercial Argentino"
+        expect: {q: "intercambio comercial argentino", title_regex: "^ica_expo_totales$", frequency: "R/P1M"}
       imports:
-        discover:
-          q: "intercambio comercial argentino importaciones total"
-          dataset_regex: "Intercambio comercial"
-          title_regex: "(^|_)(m|importaciones)(_|$).*total|total.*(importaciones)"
-          units_regex: "[Mm]illones"
-          frequency: "R/P1M"
+        id: "74.3_IIT_0_M_25"           # ica_importaciones_totales
+        expect: {q: "intercambio comercial argentino", title_regex: "^ica_importaciones_totales$", frequency: "R/P1M"}
     display:
       panels:
         - y_title: "USD millions"
@@ -181,7 +169,7 @@ series:
       table_series: [exports, imports, balance, balance_12m]
     notes:
       - "Balance = exports - imports. 12-month rolling balance = sum of the last 12 monthly balances (defined only when 12 consecutive months exist)."
-      - "The first matching datos.gob.ar candidate seen during planning (NCM export/import totals) ended in Feb 2025; if the resolved series is lagging, the banner flags it. See README for pointing the config at a fresher INDEC ICA series."
+      - "Exports and imports are the monthly totals of the INDEC ICA dataset as republished on datos.gob.ar (ica_expo_totales, ica_importaciones_totales). The published ica_saldo_comercial (74.3_ISC_0_M_19) can be used to cross-check the computed balance."
 
   unemployment:
     name: "Unemployment rate (EPH, 31 urban areas)"
@@ -196,12 +184,8 @@ series:
     lag_warning_days: 220
     components:
       level:
-        discover:
-          q: "tasa de desocupación total aglomerados urbanos"
-          dataset_regex: "EPH"
-          title_regex: "desocupaci|desempleo|desocupacion"
-          units_regex: "[Pp]orcentaje"
-          frequency: "R/P3M"
+        id: "45.2_ECTDT_0_T_33"         # eph_continua_tasa_desempleo_total (quarterly); confirm = total 31 urban areas
+        expect: {q: "tasa de desocupación total aglomerados", title_regex: "^eph_continua_tasa_desempleo_total$", frequency: "R/P3M"}
     display:
       panels:
         - y_title: "% of active population"
@@ -226,7 +210,7 @@ series:
       level:
         bcra_id: 44
         expect:
-          descripcion_regex: "^TAMAR de bancos privados$"
+          descripcion_regex: "TAMAR de bancos privados"
           unidad_regex: "nominal anual"
           periodicidad: "D"
     display:
@@ -236,5 +220,5 @@ series:
             - {series: level, label: "TAMAR, private banks (TNA)", style: line}
       table_series: [level]
     notes:
-      - "BCRA variable 44 is described by the catalog as 'TAMAR de bancos privados', unit 'porcentaje nominal anual' (TNA). Variable 45 is the same rate as an effective annual rate (TEA). Variables 135-137 also exist; 44 was chosen as the private-bank wholesale TAMAR."
+      - "BCRA variable 44 is described by the catalog as 'Tasa de interes TAMAR de bancos privados', unit 'porcentaje nominal anual' (TNA). Variable 45 is the same rate as an effective annual rate (TEA). Variables 135-137 also exist; 44 was chosen as the private-bank wholesale TAMAR."
       - "If the TAMAR series cannot be found or verified, the fallback is the monetary base (BCRA variable 15); this must be stated in the notes."

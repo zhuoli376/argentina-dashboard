@@ -152,7 +152,9 @@ def resolve_datos_id(base: str, comp: dict, session=None) -> tuple[str, dict]:
     """Return (series_id, info). Fixed `id` is verified against the catalog; `discover` must match exactly one."""
     if "id" in comp:
         sid = comp["id"]
-        cands = [c for c in datos_search(base, sid, session) if c["id"] == sid]
+        # The search endpoint matches text, not IDs: look the series up with its configured query.
+        q = (comp.get("expect") or {}).get("q", sid)
+        cands = [c for c in datos_search(base, q, session) if c["id"] == sid]
         if not cands:
             raise ResolveError(f"configured datos.gob.ar id {sid!r} not found in the series catalog")
         info = cands[0]
@@ -161,10 +163,17 @@ def resolve_datos_id(base: str, comp: dict, session=None) -> tuple[str, dict]:
             raise ResolveError(f"id {sid!r} no longer matches expected metadata {rule}: {info}")
         return sid, info
     rule = comp["discover"]
-    cands = [c for c in datos_search(base, rule["q"], session) if c["id"] and _matches(c, rule)]
+    allc = datos_search(base, rule["q"], session)
+    cands = [c for c in allc if c["id"] and _matches(c, rule)]
     if len(cands) != 1:
+        show = cands
+        if not show:   # help the human: list near misses (same dataset + frequency, title rule ignored)
+            loose = {k: v for k, v in rule.items() if k not in ("title_regex", "units_regex")}
+            show = [c for c in allc if c["id"] and _matches(c, loose)]
         listing = "; ".join(f"{c['id']} [{c['title']} | {c['dataset_title']} | {c['frequency']} | ends {c['end']}]"
-                            for c in cands[:10]) or "none"
+                            for c in show[:12]) or "none"
+        if not cands and show:
+            listing = "NEAR MISSES: " + listing
         raise ResolveError(f"discover rule {rule['q']!r} matched {len(cands)} series (need exactly 1): {listing}")
     return cands[0]["id"], cands[0]
 
