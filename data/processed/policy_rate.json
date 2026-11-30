@@ -58,7 +58,7 @@
    "BCRA variable 44 is described by the catalog as 'Tasa de interes TAMAR de bancos privados', unit 'porcentaje nominal anual' (TNA). Variable 45 is the same rate as an effective annual rate (TEA). Variables 135-137 also exist; 44 was chosen as the private-bank wholesale TAMAR.",
    "If the TAMAR series cannot be found or verified, the fallback is the monetary base (BCRA variable 15); this must be stated in the notes."
   ],
-  "fetched_at_utc": "2026-11-30T02:32:29Z"
+  "fetched_at_utc": "2026-11-30T02:36:09Z"
  },
  "series": {
   "level": {

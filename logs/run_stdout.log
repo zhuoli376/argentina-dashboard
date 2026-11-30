@@ -7,3 +7,11 @@ pipeline.fetch.ResolveError: discover rule 'emae desestacionalizada' matched 0 s
 2026-11-30T02:32:29Z | unemployment | rows=30 | latest=2026-04-01 | ok | lagging: 243 days behind
 2026-11-30T02:32:29Z | policy_rate | rows=518 | latest=2026-11-26 | ok
 2026-11-30T02:32:29Z | pipeline | rows=- | latest=- | error | refresh timestamp NOT updated
+2026-11-30T02:36:09Z | cpi | rows=282 | latest=2026-10-01 | ok
+2026-11-30T02:36:09Z | fx | rows=2107 | latest=2026-11-27 | ok
+2026-11-30T02:36:09Z | emae | rows=276 | latest=2026-08-01 | ok
+2026-11-30T02:36:09Z | reserves | rows=1915 | latest=2026-11-25 | ok
+2026-11-30T02:36:09Z | trade | rows=372 | latest=2026-09-01 | ok
+2026-11-30T02:36:09Z | unemployment | rows=30 | latest=2026-04-01 | ok | lagging: 243 days behind
+2026-11-30T02:36:09Z | policy_rate | rows=518 | latest=2026-11-26 | ok
+2026-11-30T02:36:09Z | pipeline | rows=- | latest=- | ok | last successful refresh written
