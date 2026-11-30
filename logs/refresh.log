@@ -22,3 +22,11 @@
 2026-11-30T02:36:09Z | unemployment | rows=30 | latest=2026-04-01 | ok | lagging: 243 days behind
 2026-11-30T02:36:09Z | policy_rate | rows=518 | latest=2026-11-26 | ok
 2026-11-30T02:36:09Z | pipeline | rows=- | latest=- | ok | last successful refresh written
+2026-11-30T02:41:56Z | cpi | rows=282 | latest=2026-10-01 | ok
+2026-11-30T02:41:56Z | fx | rows=2107 | latest=2026-11-27 | ok
+2026-11-30T02:41:56Z | emae | rows=276 | latest=2026-08-01 | ok
+2026-11-30T02:41:56Z | reserves | rows=1915 | latest=2026-11-25 | ok
+2026-11-30T02:41:56Z | trade | rows=372 | latest=2026-09-01 | ok
+2026-11-30T02:41:56Z | unemployment | rows=30 | latest=2026-04-01 | ok | lagging: 243 days behind
+2026-11-30T02:41:56Z | policy_rate | rows=518 | latest=2026-11-26 | ok
+2026-11-30T02:41:56Z | pipeline | rows=- | latest=- | ok | last successful refresh written

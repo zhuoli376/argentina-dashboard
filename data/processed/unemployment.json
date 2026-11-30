@@ -10,7 +10,7 @@
   "source_name": "INDEC - Encuesta Permanente de Hogares (EPH), mercado de trabajo",
   "source_url": "https://www.indec.gob.ar/Nivel4/Tema/4/31/58",
   "access_layer": "datos_gob_ar",
-  "transformation": "None: values as published.",
+  "transformation": "Multiplied by 100: the source publishes a proportion (e.g. 0.079) and the chart shows percent.",
   "series_id": {
    "level": "45.2_ECTDT_0_T_33"
   },
@@ -52,7 +52,7 @@
   "notes": [
    "Quarterly survey; INDEC publishes with a lag of roughly one quarter. Total of the 31 urban areas."
   ],
-  "fetched_at_utc": "2026-11-30T02:36:09Z"
+  "fetched_at_utc": "2026-11-30T02:41:56Z"
  },
  "series": {
   "level": {
@@ -89,36 +89,36 @@
     "2026-04-01"
    ],
    "values": [
-    0.101,
-    0.106,
-    0.097,
-    0.089,
-    0.104,
-    0.131,
-    0.117,
-    0.109579,
-    0.102,
-    0.096009,
-    0.082,
-    0.07,
-    0.07,
-    0.069,
-    0.071,
-    0.062818,
-    0.068745,
-    0.062,
-    0.05726,
-    0.057,
-    0.077,
-    0.075644,
-    0.069,
-    0.064,
-    0.079,
-    0.075762,
-    0.066,
-    0.075,
-    0.078,
-    0.079
+    10.1,
+    10.6,
+    9.7,
+    8.9,
+    10.4,
+    13.1,
+    11.7,
+    10.957932,
+    10.2,
+    9.600903,
+    8.2,
+    7.0,
+    7.0,
+    6.9,
+    7.1,
+    6.281804,
+    6.874528,
+    6.2,
+    5.72603,
+    5.7,
+    7.7,
+    7.564413,
+    6.9,
+    6.4,
+    7.9,
+    7.576239,
+    6.6,
+    7.5,
+    7.8,
+    7.9
    ]
   }
  }

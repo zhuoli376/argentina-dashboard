@@ -1,11 +1,11 @@
 {
- "run_utc": "2026-11-30T02:36:09Z",
+ "run_utc": "2026-11-30T02:41:56Z",
  "all_ok": true,
  "series": {
   "cpi": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-11-30T02:36:09Z",
+   "last_good_fetch_utc": "2026-11-30T02:41:56Z",
    "latest_observation": "2026-10-01",
    "lag_days": 60,
    "lagging": false,
@@ -14,7 +14,7 @@
   "fx": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-11-30T02:36:09Z",
+   "last_good_fetch_utc": "2026-11-30T02:41:56Z",
    "latest_observation": "2026-11-27",
    "lag_days": 3,
    "lagging": false,
@@ -23,7 +23,7 @@
   "emae": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-11-30T02:36:09Z",
+   "last_good_fetch_utc": "2026-11-30T02:41:56Z",
    "latest_observation": "2026-08-01",
    "lag_days": 121,
    "lagging": false,
@@ -32,7 +32,7 @@
   "reserves": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-11-30T02:36:09Z",
+   "last_good_fetch_utc": "2026-11-30T02:41:56Z",
    "latest_observation": "2026-11-25",
    "lag_days": 5,
    "lagging": false,
@@ -41,7 +41,7 @@
   "trade": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-11-30T02:36:09Z",
+   "last_good_fetch_utc": "2026-11-30T02:41:56Z",
    "latest_observation": "2026-09-01",
    "lag_days": 90,
    "lagging": false,
@@ -50,7 +50,7 @@
   "unemployment": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-11-30T02:36:09Z",
+   "last_good_fetch_utc": "2026-11-30T02:41:56Z",
    "latest_observation": "2026-04-01",
    "lag_days": 243,
    "lagging": true,
@@ -59,7 +59,7 @@
   "policy_rate": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-11-30T02:36:09Z",
+   "last_good_fetch_utc": "2026-11-30T02:41:56Z",
    "latest_observation": "2026-11-26",
    "lag_days": 4,
    "lagging": false,
