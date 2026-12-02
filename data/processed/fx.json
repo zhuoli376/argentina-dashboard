@@ -25,20 +25,20 @@
      "unidadExpresion": "Pesos argentinos por dólar estadounidense",
      "moneda": "ML",
      "primerFechaInformada": "2002-03-04",
-     "ultFechaInformada": "2026-11-30",
-     "ultValorInformado": 1608.4695
+     "ultFechaInformada": "2026-12-01",
+     "ultValorInformado": 1619.2463
     }
    }
   },
-  "latest_observation": "2026-11-30",
+  "latest_observation": "2026-12-01",
   "latest_by_series": {
-   "a3500": "2026-11-30",
-   "monthly_avg": "2026-11-01"
+   "a3500": "2026-12-01",
+   "monthly_avg": "2026-12-01"
   },
   "rows": {
-   "a3500": 1918,
-   "monthly_avg": 95,
-   "monthly_avg_n_obs": 95
+   "a3500": 1919,
+   "monthly_avg": 96,
+   "monthly_avg_n_obs": 96
   },
   "display": {
    "panels": [
@@ -69,7 +69,7 @@
    "BCRA variable 5 is labelled 'Tipo de cambio mayorista de referencia' in the v4.0 catalog; that it corresponds to Com. A 3500 must be confirmed on the BCRA page (see verification.md).",
    "Monthly average = arithmetic mean of the daily observations in the calendar month; the latest month is partial."
   ],
-  "fetched_at_utc": "2026-11-30T22:16:09Z"
+  "fetched_at_utc": "2026-12-02T06:44:11Z"
  },
  "series": {
   "a3500": {
@@ -1991,7 +1991,8 @@
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-01"
    ],
    "values": [
     37.9333,
@@ -3911,7 +3912,8 @@
     1608.6204,
     1600.6872,
     1600.8752,
-    1608.4695
+    1608.4695,
+    1619.2463
    ]
   },
   "monthly_avg": {
@@ -4010,7 +4012,8 @@
     "2026-08-01",
     "2026-09-01",
     "2026-10-01",
-    "2026-11-01"
+    "2026-11-01",
+    "2026-12-01"
    ],
    "values": [
     37.406891,
@@ -4107,7 +4110,8 @@
     1499.962935,
     1513.886973,
     1525.019143,
-    1566.908241
+    1566.908241,
+    1619.2463
    ]
   },
   "monthly_avg_n_obs": {
@@ -4206,7 +4210,8 @@
     "2026-08-01",
     "2026-09-01",
     "2026-10-01",
-    "2026-11-01"
+    "2026-11-01",
+    "2026-12-01"
    ],
    "values": [
     22.0,
@@ -4303,7 +4308,8 @@
     20.0,
     22.0,
     21.0,
-    17.0
+    17.0,
+    1.0
    ]
   }
  }
