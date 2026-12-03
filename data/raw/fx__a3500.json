@@ -1,17 +1,17 @@
 {
- "fetched_at_utc": "2026-12-02T06:44:11Z",
+ "fetched_at_utc": "2026-12-03T11:09:07Z",
  "series_id": "5",
  "request": {
   "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/5",
   "desde": "2019-01-01",
-  "hasta": "2026-12-02"
+  "hasta": "2026-12-03"
  },
  "payload": [
   {
    "status": 200,
    "metadata": {
     "resultset": {
-     "count": 1919,
+     "count": 1920,
      "offset": 0,
      "limit": 1000
     }
@@ -20,6 +20,10 @@
     {
      "idVariable": 5,
      "detalle": [
+      {
+       "fecha": "2026-12-02",
+       "valor": 1617.5855
+      },
       {
        "fecha": "2026-12-01",
        "valor": 1619.2463
@@ -4015,10 +4019,6 @@
       {
        "fecha": "2022-10-18",
        "valor": 152.825
-      },
-      {
-       "fecha": "2022-10-17",
-       "valor": 152.53
       }
      ]
     }
@@ -4028,7 +4028,7 @@
    "status": 200,
    "metadata": {
     "resultset": {
-     "count": 1919,
+     "count": 1920,
      "offset": 1000,
      "limit": 1000
     }
@@ -4037,6 +4037,10 @@
     {
      "idVariable": 5,
      "detalle": [
+      {
+       "fecha": "2022-10-17",
+       "valor": 152.53
+      },
       {
        "fecha": "2022-10-14",
        "valor": 151.6283
