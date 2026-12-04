@@ -84,7 +84,7 @@
    "Balance = exports - imports. 12-month rolling balance = sum of the last 12 monthly balances (defined only when 12 consecutive months exist).",
    "Exports and imports are the monthly totals of the INDEC ICA dataset as republished on datos.gob.ar (ica_expo_totales, ica_importaciones_totales). The published ica_saldo_comercial (74.3_ISC_0_M_19) can be used to cross-check the computed balance."
   ],
-  "fetched_at_utc": "2026-12-03T11:09:07Z"
+  "fetched_at_utc": "2026-12-04T17:50:23Z"
  },
  "series": {
   "exports": {
