@@ -64,7 +64,7 @@
    "m/m % = (I_t / I_{t-1} - 1) x 100; y/y % = (I_t / I_{t-12} - 1) x 100. Both computed here from the index levels.",
    "Twelve extra months before Jan 2019 are fetched so y/y is defined from Jan 2019."
   ],
-  "fetched_at_utc": "2026-12-05T17:51:57Z"
+  "fetched_at_utc": "2026-12-06T17:44:59Z"
  },
  "series": {
   "index": {
