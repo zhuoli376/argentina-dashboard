@@ -78,3 +78,11 @@
 2026-12-06T17:44:59Z | unemployment | rows=30 | latest=2026-04-01 | ok | lagging: 249 days behind
 2026-12-06T17:44:59Z | policy_rate | rows=523 | latest=2026-12-03 | ok
 2026-12-06T17:44:59Z | pipeline | rows=- | latest=- | ok | last successful refresh written
+2026-12-07T22:40:44Z | cpi | rows=282 | latest=2026-10-01 | stale | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/
+2026-12-07T22:40:44Z | fx | rows=2114 | latest=2026-12-04 | ok
+2026-12-07T22:40:44Z | emae | rows=276 | latest=2026-08-01 | stale | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/
+2026-12-07T22:40:44Z | reserves | rows=1920 | latest=2026-12-02 | ok
+2026-12-07T22:40:44Z | trade | rows=372 | latest=2026-09-01 | stale | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/
+2026-12-07T22:40:44Z | unemployment | rows=30 | latest=2026-04-01 | stale | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/
+2026-12-07T22:40:44Z | policy_rate | rows=523 | latest=2026-12-03 | ok
+2026-12-07T22:40:44Z | pipeline | rows=- | latest=- | error | refresh timestamp NOT updated

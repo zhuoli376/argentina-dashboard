@@ -1,10 +1,10 @@
 {
- "run_utc": "2026-12-06T17:44:59Z",
- "all_ok": true,
+ "run_utc": "2026-12-07T22:40:44Z",
+ "all_ok": false,
  "series": {
   "cpi": {
-   "status": "ok",
-   "message": "",
+   "status": "stale",
+   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/",
    "last_good_fetch_utc": "2026-12-06T17:44:59Z",
    "latest_observation": "2026-10-01",
    "lag_days": 66,
@@ -14,15 +14,15 @@
   "fx": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-06T17:44:59Z",
+   "last_good_fetch_utc": "2026-12-07T22:40:44Z",
    "latest_observation": "2026-12-04",
-   "lag_days": 2,
+   "lag_days": 3,
    "lagging": false,
    "rows": 2114
   },
   "emae": {
-   "status": "ok",
-   "message": "",
+   "status": "stale",
+   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/",
    "last_good_fetch_utc": "2026-12-06T17:44:59Z",
    "latest_observation": "2026-08-01",
    "lag_days": 127,
@@ -32,15 +32,15 @@
   "reserves": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-06T17:44:59Z",
+   "last_good_fetch_utc": "2026-12-07T22:40:44Z",
    "latest_observation": "2026-12-02",
-   "lag_days": 4,
+   "lag_days": 5,
    "lagging": false,
    "rows": 1920
   },
   "trade": {
-   "status": "ok",
-   "message": "",
+   "status": "stale",
+   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/",
    "last_good_fetch_utc": "2026-12-06T17:44:59Z",
    "latest_observation": "2026-09-01",
    "lag_days": 96,
@@ -48,8 +48,8 @@
    "rows": 372
   },
   "unemployment": {
-   "status": "ok",
-   "message": "",
+   "status": "stale",
+   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/",
    "last_good_fetch_utc": "2026-12-06T17:44:59Z",
    "latest_observation": "2026-04-01",
    "lag_days": 249,
@@ -59,9 +59,9 @@
   "policy_rate": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-06T17:44:59Z",
+   "last_good_fetch_utc": "2026-12-07T22:40:44Z",
    "latest_observation": "2026-12-03",
-   "lag_days": 3,
+   "lag_days": 4,
    "lagging": false,
    "rows": 523
   }
