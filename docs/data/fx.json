@@ -69,7 +69,7 @@
    "BCRA variable 5 is labelled 'Tipo de cambio mayorista de referencia' in the v4.0 catalog; that it corresponds to Com. A 3500 must be confirmed on the BCRA page (see verification.md).",
    "Monthly average = arithmetic mean of the daily observations in the calendar month; the latest month is partial."
   ],
-  "fetched_at_utc": "2026-12-07T22:40:44Z"
+  "fetched_at_utc": "2026-12-08T21:15:37Z"
  },
  "series": {
   "a3500": {
