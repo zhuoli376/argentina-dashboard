@@ -1,10 +1,10 @@
 {
- "run_utc": "2026-12-08T21:15:37Z",
+ "run_utc": "2026-12-09T23:58:20Z",
  "all_ok": false,
  "series": {
   "cpi": {
    "status": "stale",
-   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/",
+   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)",
    "last_good_fetch_utc": "2026-12-06T17:44:59Z",
    "latest_observation": "2026-10-01",
    "lag_days": 66,
@@ -14,15 +14,15 @@
   "fx": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-08T21:15:37Z",
-   "latest_observation": "2026-12-04",
-   "lag_days": 4,
+   "last_good_fetch_utc": "2026-12-09T23:58:20Z",
+   "latest_observation": "2026-12-09",
+   "lag_days": 0,
    "lagging": false,
-   "rows": 2114
+   "rows": 2115
   },
   "emae": {
    "status": "stale",
-   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/",
+   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)",
    "last_good_fetch_utc": "2026-12-06T17:44:59Z",
    "latest_observation": "2026-08-01",
    "lag_days": 127,
@@ -32,15 +32,15 @@
   "reserves": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-08T21:15:37Z",
-   "latest_observation": "2026-12-02",
+   "last_good_fetch_utc": "2026-12-09T23:58:20Z",
+   "latest_observation": "2026-12-03",
    "lag_days": 6,
    "lagging": false,
-   "rows": 1920
+   "rows": 1921
   },
   "trade": {
    "status": "stale",
-   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/",
+   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)",
    "last_good_fetch_utc": "2026-12-06T17:44:59Z",
    "latest_observation": "2026-09-01",
    "lag_days": 96,
@@ -49,7 +49,7 @@
   },
   "unemployment": {
    "status": "stale",
-   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/",
+   "message": "FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)",
    "last_good_fetch_utc": "2026-12-06T17:44:59Z",
    "latest_observation": "2026-04-01",
    "lag_days": 249,
@@ -59,11 +59,11 @@
   "policy_rate": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-08T21:15:37Z",
-   "latest_observation": "2026-12-03",
+   "last_good_fetch_utc": "2026-12-09T23:58:20Z",
+   "latest_observation": "2026-12-04",
    "lag_days": 5,
    "lagging": false,
-   "rows": 523
+   "rows": 524
   }
  }
 }

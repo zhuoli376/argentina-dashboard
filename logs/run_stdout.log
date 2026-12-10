@@ -95,3 +95,15 @@ pipeline.fetch.FetchError: GET https://apis.datos.gob.ar/series/api/search/ fail
 pipeline.fetch.FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTP 521 from https://apis.datos.gob.ar/series/api/search/
 2026-12-08T21:15:37Z | policy_rate | rows=523 | latest=2026-12-03 | ok
 2026-12-08T21:15:37Z | pipeline | rows=- | latest=- | error | refresh timestamp NOT updated
+2026-12-09T23:58:20Z | cpi | rows=282 | latest=2026-10-01 | stale | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)
+pipeline.fetch.FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)
+2026-12-09T23:58:20Z | fx | rows=2115 | latest=2026-12-09 | ok
+2026-12-09T23:58:20Z | emae | rows=276 | latest=2026-08-01 | stale | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)
+pipeline.fetch.FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)
+2026-12-09T23:58:20Z | reserves | rows=1921 | latest=2026-12-03 | ok
+2026-12-09T23:58:20Z | trade | rows=372 | latest=2026-09-01 | stale | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)
+pipeline.fetch.FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)
+2026-12-09T23:58:20Z | unemployment | rows=30 | latest=2026-04-01 | stale | FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)
+pipeline.fetch.FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)
+2026-12-09T23:58:20Z | policy_rate | rows=524 | latest=2026-12-04 | ok
+2026-12-09T23:58:20Z | pipeline | rows=- | latest=- | error | refresh timestamp NOT updated
