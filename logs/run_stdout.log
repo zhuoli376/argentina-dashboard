@@ -107,3 +107,11 @@ pipeline.fetch.FetchError: GET https://apis.datos.gob.ar/series/api/search/ fail
 pipeline.fetch.FetchError: GET https://apis.datos.gob.ar/series/api/search/ failed after 5 attempts: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443): Read timed out. (read timeout=60.0)
 2026-12-09T23:58:20Z | policy_rate | rows=524 | latest=2026-12-04 | ok
 2026-12-09T23:58:20Z | pipeline | rows=- | latest=- | error | refresh timestamp NOT updated
+2026-12-11T02:28:29Z | cpi | rows=282 | latest=2026-10-01 | ok
+2026-12-11T02:28:29Z | fx | rows=2116 | latest=2026-12-10 | ok
+2026-12-11T02:28:29Z | emae | rows=276 | latest=2026-08-01 | ok | lagging: 132 days behind
+2026-12-11T02:28:29Z | reserves | rows=1922 | latest=2026-12-04 | ok
+2026-12-11T02:28:29Z | trade | rows=372 | latest=2026-09-01 | ok | lagging: 101 days behind
+2026-12-11T02:28:29Z | unemployment | rows=30 | latest=2026-04-01 | ok | lagging: 254 days behind
+2026-12-11T02:28:29Z | policy_rate | rows=525 | latest=2026-12-09 | ok
+2026-12-11T02:28:29Z | pipeline | rows=- | latest=- | ok | last successful refresh written
