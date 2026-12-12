@@ -1,17 +1,17 @@
 {
- "fetched_at_utc": "2026-12-11T02:28:29Z",
+ "fetched_at_utc": "2026-12-12T02:20:15Z",
  "series_id": "44",
  "request": {
   "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/44",
   "desde": "2019-01-01",
-  "hasta": "2026-12-11"
+  "hasta": "2026-12-12"
  },
  "payload": [
   {
    "status": 200,
    "metadata": {
     "resultset": {
-     "count": 525,
+     "count": 526,
      "offset": 0,
      "limit": 1000
     }
@@ -20,6 +20,10 @@
     {
      "idVariable": 44,
      "detalle": [
+      {
+       "fecha": "2026-12-10",
+       "valor": 25.0625
+      },
       {
        "fecha": "2026-12-09",
        "valor": 24.75

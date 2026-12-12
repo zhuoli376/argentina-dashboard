@@ -25,18 +25,18 @@
      "unidadExpresion": "Pesos argentinos por dólar estadounidense",
      "moneda": "ML",
      "primerFechaInformada": "2002-03-04",
-     "ultFechaInformada": "2026-12-10",
-     "ultValorInformado": 1628.0915
+     "ultFechaInformada": "2026-12-11",
+     "ultValorInformado": 1629.1393
     }
    }
   },
-  "latest_observation": "2026-12-10",
+  "latest_observation": "2026-12-11",
   "latest_by_series": {
-   "a3500": "2026-12-10",
+   "a3500": "2026-12-11",
    "monthly_avg": "2026-12-01"
   },
   "rows": {
-   "a3500": 1924,
+   "a3500": 1925,
    "monthly_avg": 96,
    "monthly_avg_n_obs": 96
   },
@@ -69,7 +69,7 @@
    "BCRA variable 5 is labelled 'Tipo de cambio mayorista de referencia' in the v4.0 catalog; that it corresponds to Com. A 3500 must be confirmed on the BCRA page (see verification.md).",
    "Monthly average = arithmetic mean of the daily observations in the calendar month; the latest month is partial."
   ],
-  "fetched_at_utc": "2026-12-11T02:28:29Z"
+  "fetched_at_utc": "2026-12-12T02:20:15Z"
  },
  "series": {
   "a3500": {
@@ -1997,7 +1997,8 @@
     "2026-12-03",
     "2026-12-04",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "values": [
     37.9333,
@@ -3923,7 +3924,8 @@
     1618.8328,
     1619.0835,
     1624.4364,
-    1628.0915
+    1628.0915,
+    1629.1393
    ]
   },
   "monthly_avg": {
@@ -4121,7 +4123,7 @@
     1513.886973,
     1525.019143,
     1566.908241,
-    1621.212667
+    1622.345043
    ]
   },
   "monthly_avg_n_obs": {
@@ -4319,7 +4321,7 @@
     22.0,
     21.0,
     17.0,
-    6.0
+    7.0
    ]
   }
  }
