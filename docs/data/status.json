@@ -1,67 +1,67 @@
 {
- "run_utc": "2026-12-12T02:20:15Z",
+ "run_utc": "2026-12-13T01:02:03Z",
  "all_ok": true,
  "series": {
   "cpi": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-12T02:20:15Z",
+   "last_good_fetch_utc": "2026-12-13T01:02:03Z",
    "latest_observation": "2026-10-01",
-   "lag_days": 72,
+   "lag_days": 73,
    "lagging": false,
    "rows": 282
   },
   "fx": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-12T02:20:15Z",
+   "last_good_fetch_utc": "2026-12-13T01:02:03Z",
    "latest_observation": "2026-12-11",
-   "lag_days": 1,
+   "lag_days": 2,
    "lagging": false,
    "rows": 2117
   },
   "emae": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-12T02:20:15Z",
+   "last_good_fetch_utc": "2026-12-13T01:02:03Z",
    "latest_observation": "2026-08-01",
-   "lag_days": 133,
+   "lag_days": 134,
    "lagging": true,
    "rows": 276
   },
   "reserves": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-12T02:20:15Z",
+   "last_good_fetch_utc": "2026-12-13T01:02:03Z",
    "latest_observation": "2026-12-09",
-   "lag_days": 3,
+   "lag_days": 4,
    "lagging": false,
    "rows": 1923
   },
   "trade": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-12T02:20:15Z",
+   "last_good_fetch_utc": "2026-12-13T01:02:03Z",
    "latest_observation": "2026-09-01",
-   "lag_days": 102,
+   "lag_days": 103,
    "lagging": true,
    "rows": 372
   },
   "unemployment": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-12T02:20:15Z",
+   "last_good_fetch_utc": "2026-12-13T01:02:03Z",
    "latest_observation": "2026-04-01",
-   "lag_days": 255,
+   "lag_days": 256,
    "lagging": true,
    "rows": 30
   },
   "policy_rate": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-12T02:20:15Z",
+   "last_good_fetch_utc": "2026-12-13T01:02:03Z",
    "latest_observation": "2026-12-10",
-   "lag_days": 2,
+   "lag_days": 3,
    "lagging": false,
    "rows": 526
   }
