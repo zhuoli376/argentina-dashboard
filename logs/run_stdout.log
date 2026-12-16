@@ -155,3 +155,11 @@ pipeline.fetch.FetchError: GET https://apis.datos.gob.ar/series/api/search/ fail
 2026-12-16T04:14:05Z | unemployment | rows=30 | latest=2026-04-01 | ok | lagging: 259 days behind
 2026-12-16T04:14:05Z | policy_rate | rows=528 | latest=2026-12-14 | ok
 2026-12-16T04:14:05Z | pipeline | rows=- | latest=- | ok | last successful refresh written
+2026-12-16T19:23:08Z | cpi | rows=282 | latest=2026-10-01 | ok
+2026-12-16T19:23:08Z | fx | rows=2119 | latest=2026-12-15 | ok
+2026-12-16T19:23:08Z | emae | rows=276 | latest=2026-08-01 | ok | lagging: 137 days behind
+2026-12-16T19:23:08Z | reserves | rows=1925 | latest=2026-12-11 | ok
+2026-12-16T19:23:08Z | trade | rows=372 | latest=2026-09-01 | ok | lagging: 106 days behind
+2026-12-16T19:23:08Z | unemployment | rows=30 | latest=2026-04-01 | ok | lagging: 259 days behind
+2026-12-16T19:23:08Z | policy_rate | rows=528 | latest=2026-12-14 | ok
+2026-12-16T19:23:08Z | pipeline | rows=- | latest=- | ok | last successful refresh written
