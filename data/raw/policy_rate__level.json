@@ -1,10 +1,10 @@
 {
- "fetched_at_utc": "2026-12-20T15:10:23Z",
+ "fetched_at_utc": "2026-12-21T18:47:20Z",
  "series_id": "44",
  "request": {
   "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/44",
   "desde": "2019-01-01",
-  "hasta": "2026-12-20"
+  "hasta": "2026-12-21"
  },
  "payload": [
   {
