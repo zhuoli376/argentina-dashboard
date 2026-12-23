@@ -25,17 +25,17 @@
      "unidadExpresion": "En porcentaje nominal anual",
      "moneda": "ML",
      "primerFechaInformada": "2024-10-01",
-     "ultFechaInformada": "2026-12-18",
-     "ultValorInformado": 24.5
+     "ultFechaInformada": "2026-12-21",
+     "ultValorInformado": 24.9375
     }
    }
   },
-  "latest_observation": "2026-12-18",
+  "latest_observation": "2026-12-21",
   "latest_by_series": {
-   "level": "2026-12-18"
+   "level": "2026-12-21"
   },
   "rows": {
-   "level": 532
+   "level": 533
   },
   "display": {
    "panels": [
@@ -58,7 +58,7 @@
    "BCRA variable 44 is described by the catalog as 'Tasa de interes TAMAR de bancos privados', unit 'porcentaje nominal anual' (TNA). Variable 45 is the same rate as an effective annual rate (TEA). Variables 135-137 also exist; 44 was chosen as the private-bank wholesale TAMAR.",
    "If the TAMAR series cannot be found or verified, the fallback is the monetary base (BCRA variable 15); this must be stated in the notes."
   ],
-  "fetched_at_utc": "2026-12-22T16:35:27Z"
+  "fetched_at_utc": "2026-12-23T16:26:20Z"
  },
  "series": {
   "level": {
@@ -594,7 +594,8 @@
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21"
    ],
    "values": [
     44.1875,
@@ -1128,7 +1129,8 @@
     25.125,
     25.6875,
     25.375,
-    24.5
+    24.5,
+    24.9375
    ]
   }
  }
