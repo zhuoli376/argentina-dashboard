@@ -25,17 +25,17 @@
      "unidadExpresion": "En millones de USD",
      "moneda": "ME",
      "primerFechaInformada": "1996-01-03",
-     "ultFechaInformada": "2026-12-22",
-     "ultValorInformado": 52115.0
+     "ultFechaInformada": "2026-12-23",
+     "ultValorInformado": 52676.0
     }
    }
   },
-  "latest_observation": "2026-12-22",
+  "latest_observation": "2026-12-23",
   "latest_by_series": {
-   "level": "2026-12-22"
+   "level": "2026-12-23"
   },
   "rows": {
-   "level": 1932
+   "level": 1933
   },
   "display": {
    "panels": [
@@ -57,7 +57,7 @@
   "notes": [
    "Gross reserves. Figures are provisional and subject to valuation changes."
   ],
-  "fetched_at_utc": "2026-12-28T19:55:02Z"
+  "fetched_at_utc": "2026-12-29T17:02:18Z"
  },
  "series": {
   "level": {
@@ -1993,7 +1993,8 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
    ],
    "values": [
     65825.0,
@@ -3927,7 +3928,8 @@
     51577.0,
     51833.0,
     52131.0,
-    52115.0
+    52115.0,
+    52676.0
    ]
   }
  }
