@@ -1935,6 +1935,7 @@ date,series,value
 2026-12-24,a3500,1629.9277
 2026-12-28,a3500,1629.996
 2026-12-29,a3500,1629.9718
+2026-12-30,a3500,1628.805
 2019-01-01,monthly_avg,37.406891
 2019-02-01,monthly_avg,38.40855
 2019-03-01,monthly_avg,41.362374
@@ -2030,7 +2031,7 @@ date,series,value
 2026-09-01,monthly_avg,1513.886973
 2026-10-01,monthly_avg,1525.019143
 2026-11-01,monthly_avg,1566.908241
-2026-12-01,monthly_avg,1624.986061
+2026-12-01,monthly_avg,1625.187058
 2019-01-01,monthly_avg_n_obs,22.0
 2019-02-01,monthly_avg_n_obs,20.0
 2019-03-01,monthly_avg_n_obs,19.0
@@ -2126,4 +2127,4 @@ date,series,value
 2026-09-01,monthly_avg_n_obs,22.0
 2026-10-01,monthly_avg_n_obs,21.0
 2026-11-01,monthly_avg_n_obs,17.0
-2026-12-01,monthly_avg_n_obs,18.0
+2026-12-01,monthly_avg_n_obs,19.0

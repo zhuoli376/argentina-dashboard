@@ -1,69 +1,69 @@
 {
- "run_utc": "2026-12-30T19:53:16Z",
+ "run_utc": "2026-12-31T17:03:44Z",
  "all_ok": true,
  "series": {
   "cpi": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-30T19:53:16Z",
+   "last_good_fetch_utc": "2026-12-31T17:03:44Z",
    "latest_observation": "2026-10-01",
-   "lag_days": 90,
+   "lag_days": 91,
    "lagging": false,
    "rows": 282
   },
   "fx": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-30T19:53:16Z",
-   "latest_observation": "2026-12-29",
+   "last_good_fetch_utc": "2026-12-31T17:03:44Z",
+   "latest_observation": "2026-12-30",
    "lag_days": 1,
    "lagging": false,
-   "rows": 2128
+   "rows": 2129
   },
   "emae": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-30T19:53:16Z",
+   "last_good_fetch_utc": "2026-12-31T17:03:44Z",
    "latest_observation": "2026-08-01",
-   "lag_days": 151,
+   "lag_days": 152,
    "lagging": true,
    "rows": 276
   },
   "reserves": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-30T19:53:16Z",
-   "latest_observation": "2026-12-24",
-   "lag_days": 6,
+   "last_good_fetch_utc": "2026-12-31T17:03:44Z",
+   "latest_observation": "2026-12-28",
+   "lag_days": 3,
    "lagging": false,
-   "rows": 1934
+   "rows": 1935
   },
   "trade": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-30T19:53:16Z",
+   "last_good_fetch_utc": "2026-12-31T17:03:44Z",
    "latest_observation": "2026-09-01",
-   "lag_days": 120,
+   "lag_days": 121,
    "lagging": true,
    "rows": 372
   },
   "unemployment": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-30T19:53:16Z",
+   "last_good_fetch_utc": "2026-12-31T17:03:44Z",
    "latest_observation": "2026-04-01",
-   "lag_days": 273,
+   "lag_days": 274,
    "lagging": true,
    "rows": 30
   },
   "policy_rate": {
    "status": "ok",
    "message": "",
-   "last_good_fetch_utc": "2026-12-30T19:53:16Z",
-   "latest_observation": "2026-12-28",
+   "last_good_fetch_utc": "2026-12-31T17:03:44Z",
+   "latest_observation": "2026-12-29",
    "lag_days": 2,
    "lagging": false,
-   "rows": 537
+   "rows": 538
   }
  }
 }
