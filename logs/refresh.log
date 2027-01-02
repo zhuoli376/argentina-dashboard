@@ -286,3 +286,11 @@
 2027-01-01T17:14:01Z | unemployment | rows=30 | latest=2026-04-01 | ok | lagging: 275 days behind
 2027-01-01T17:14:01Z | policy_rate | rows=538 | latest=2026-12-29 | ok
 2027-01-01T17:14:01Z | pipeline | rows=- | latest=- | ok | last successful refresh written
+2027-01-02T16:04:42Z | cpi | rows=282 | latest=2026-10-01 | ok
+2027-01-02T16:04:42Z | fx | rows=2129 | latest=2026-12-30 | ok
+2027-01-02T16:04:42Z | emae | rows=276 | latest=2026-08-01 | ok | lagging: 154 days behind
+2027-01-02T16:04:42Z | reserves | rows=1935 | latest=2026-12-28 | ok
+2027-01-02T16:04:42Z | trade | rows=372 | latest=2026-09-01 | ok | lagging: 123 days behind
+2027-01-02T16:04:42Z | unemployment | rows=30 | latest=2026-04-01 | ok | lagging: 276 days behind
+2027-01-02T16:04:42Z | policy_rate | rows=538 | latest=2026-12-29 | ok
+2027-01-02T16:04:42Z | pipeline | rows=- | latest=- | ok | last successful refresh written
